@@ -50,3 +50,12 @@ td:last-child{min-width:280px}
 .kind{margin-left:12px;font-size:.94rem;color:#475767}
 .search{display:flex;gap:12px}
 .search button{color:var(--blue);align-self:flex-start}
+
+/* Home page slideshow: every photo has the same size, and every caption takes one line */
+.slide{aspect-ratio:8/5;overflow:hidden}
+.slide img{object-fit:cover;object-position:center 70%;visibility:hidden}
+.slide img.on{visibility:visible}
+figcaption{display:block}
+figcaption span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.dots{align-items:center;margin-top:4px}
+.dots .play{width:4rem;padding-left:0;text-align:left}
