@@ -3,7 +3,9 @@
   <aside>
     <figure></figure>
     <h2>News &amp; events</h2>
-    {{ partial "updates.html" "home" }}
+    {{ range first 4 (sort hugo.Data.events "date" "desc") }}
+    <a class="news" href="events.html#{{ anchorize .title }}"><time>{{ .when }}</time><span>{{ .title }}</span></a>
+    {{ end }}
   </aside>
   <article>
     <h1>About the group</h1>
@@ -14,7 +16,7 @@
         <p>{{ delimit (after 1 $intro) ". " }}</p>
       </details>
     {{ else }}{{ .Content }}{{ end }}
-    <ul>{{ range hugo.Data.research }}<li><strong><a href="research.html#{{ anchorize .title }}">{{ .title }}.</a></strong> {{ .text }}</li>{{ end }}</ul>
+    <ul>{{ range hugo.Data.research }}<li><strong><a href="research.html#{{ anchorize .title }}">{{ .title }}</a></strong> {{ .text }}</li>{{ end }}</ul>
   </article>
 </div>
 {{ end }}
