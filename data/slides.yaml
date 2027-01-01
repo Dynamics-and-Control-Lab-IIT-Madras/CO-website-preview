@@ -1,13 +1,14 @@
 # Home page slideshow. image: a file in assets/images/slides/.
+# alt is also the caption. Keep it short (about 30 letters) so that it fits on one line.
 - image: autonomous-cars.jpg
-  alt: Four small autonomous cars on a floor marked with lanes, a traffic light and a stop sign
+  alt: Autonomous cars on a test track
 - image: mobile-robots.jpg
-  alt: Wheeled and spherical mobile robots on the lab floor
+  alt: Mobile robots on the lab floor
 - image: robot-fleet.jpg
-  alt: A fleet of small black mobile robots on a table
+  alt: Fleet of small mobile robots
 - image: group.jpeg
-  alt: Members of the group standing together
+  alt: Members of the group
 - image: lab-setup.jpg
-  alt: Laboratory control experiment with a power module
+  alt: Control experiment in the lab
 - image: conference-group.jpg
-  alt: Group photo outside an event venue
+  alt: Group photo at a conference
