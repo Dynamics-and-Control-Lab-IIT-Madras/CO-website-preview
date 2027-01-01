@@ -61,8 +61,8 @@ figcaption span{display:block;overflow:hidden;white-space:nowrap;text-overflow:e
 .dots .play{width:4rem;padding-left:0;text-align:left}
 
 /* Crisp look: near-black on white, one font, blue only for links and the current page */
-@font-face{font-family:"Albert Sans";src:url(AlbertSans.woff2) format("woff2");font-weight:100 900;font-display:swap}
-body{--ink:#0b0d10;--blue:#0a4a9e;--nav:#f1f4f7;--font:"Albert Sans",Arial,sans-serif;font-family:var(--font);color:var(--ink)}
+@font-face{font-family:Lato;src:url(Lato-Regular.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:Lato;src:url(Lato-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+body{--ink:#0b0d10;--blue:#0a4a9e;--nav:#f1f4f7;--font:Lato,Arial,sans-serif;font-family:var(--font);color:var(--ink)}
 .brand strong,.brand span,nav,figcaption,.news,.news time,footer,.profile h3,.students b,blockquote,cite,.kind,.initials{color:var(--ink)}
 .brand strong{letter-spacing:-.02em}
 header{padding:26px 0 20px}
@@ -121,3 +121,7 @@ blockquote{font-size:1.2rem}
 h1{font-size:1.65rem}
 @media(max-width:1000px){.brand strong{font-size:1.8rem}h1{font-size:1.5rem}}
 @media(max-width:760px){.brand strong{font-size:1.3rem}h1{font-size:1.25rem}h2,.directory h2{font-size:1.12rem}.profile h3{font-size:1.06rem}}
+
+/* Lato: letters are a little smaller, so text is set slightly larger and headings looser */
+body{font-size:1.0625rem}
+.brand strong,h1{letter-spacing:-.01em}
