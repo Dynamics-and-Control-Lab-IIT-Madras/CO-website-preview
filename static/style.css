@@ -59,3 +59,65 @@ figcaption{display:block}
 figcaption span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .dots{align-items:center;margin-top:4px}
 .dots .play{width:4rem;padding-left:0;text-align:left}
+
+/* Crisp look: near-black on white, one font, blue only for links and the current page */
+@font-face{font-family:"Albert Sans";src:url(AlbertSans.woff2) format("woff2");font-weight:100 900;font-display:swap}
+body{--ink:#0b0d10;--blue:#0a4a9e;--nav:#f1f4f7;--font:"Albert Sans",Arial,sans-serif;font-family:var(--font);color:var(--ink)}
+.brand strong,.brand span,nav,figcaption,.news,.news time,footer,.profile h3,.students b,blockquote,cite,.kind,.initials{color:var(--ink)}
+.brand strong{letter-spacing:-.02em}
+header{padding:26px 0 20px}
+nav{background:#fff;border-bottom:1px solid var(--ink)}
+nav .wrap{justify-content:flex-start;flex-wrap:wrap;gap:0 34px}
+nav .wrap>a,nav summary{padding:10px 0;border-bottom-width:2px;margin-bottom:-1px}
+.current{border-color:var(--blue)!important}
+h1{font-size:2.25rem;letter-spacing:-.025em}
+h2,aside h2{font-weight:700;letter-spacing:-.01em}
+.news{display:block;margin-bottom:16px}
+.news time{display:block;font:inherit;font-size:.92rem}
+.news span{font-weight:600}
+.news:hover span{text-decoration:underline}
+.home article>ul{list-style:none;padding:0;margin-top:32px}
+.home article>ul li{margin-bottom:22px}
+.home article>ul strong{display:block}
+.home article>ul a{color:var(--ink)}
+.home article>ul a:hover{color:var(--blue)}
+.slide{background:none}
+.dots .dot{padding:8px 4px}
+.dots .dot:before{width:7px;height:7px;background:none;border:1px solid var(--ink)}
+.dots .dot.on:before{background:var(--ink)}
+footer.wrap{border-top:1px solid var(--ink);padding-top:16px}
+select,input{border-color:var(--ink)}
+@media(min-width:1100px){figcaption{display:flex;justify-content:space-between;gap:14px}figcaption span{min-width:0}.dots{flex:none;margin-top:0}.dots .play{width:3.2rem;padding-right:0}}
+
+/* Wider page and smaller text */
+body{font-size:1rem}
+.wrap{width:92%;max-width:1560px}
+nav{font-size:1.2rem}nav .wrap{gap:0 36px}nav .wrap>a,nav summary{padding:11px 0}
+.brand strong{font-size:clamp(1.2rem,2vw,1.75rem)}
+.brand span{font-size:1rem}
+.home{grid-template-columns:34% 1fr;gap:4.5%}
+h1{font-size:1.9rem}
+h2{font-size:1.2rem}
+.intro{font-size:1.1rem}
+.about-extra p{font-size:1rem}
+.news,.about-extra summary,.profile summary,.links{font-size:.95rem}
+.news time,figcaption,.dots .play,footer{font-size:.875rem}
+article{max-width:1000px}.home article{max-width:none}
+.directory h2{font-size:1.3rem}.profile h3{font-size:1.15rem}.students h3{font-size:1.05rem}
+.students .profile,table{font-size:.95rem}
+.faculty{max-width:1200px}
+blockquote{font-size:1.2rem}
+@media(min-width:1400px){
+.home article>ul{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px}.home article>ul li{margin:0}
+.students{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 4%}
+}
+@media(max-width:1150px){nav{font-size:1.1rem}nav .wrap{gap:0 26px}}
+@media(max-width:760px){nav{font-size:1.05rem}nav .wrap{gap:0 22px}nav .wrap>a,nav summary{padding:7px 0}.brand strong{font-size:1.1rem}.brand span{font-size:.86rem}.intro{font-size:1.05rem}h1{font-size:1.6rem}}
+
+/* Header: the group name is the largest text on every page */
+#logo{display:block}
+.brand strong{font-size:2.1rem;line-height:1.2}
+.brand span a:hover{text-decoration:underline}
+h1{font-size:1.65rem}
+@media(max-width:1000px){.brand strong{font-size:1.8rem}h1{font-size:1.5rem}}
+@media(max-width:760px){.brand strong{font-size:1.3rem}h1{font-size:1.25rem}h2,.directory h2{font-size:1.12rem}.profile h3{font-size:1.06rem}}
