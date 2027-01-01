@@ -1,0 +1,8 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ .Content }}{{ partial "search-box.html" . }}<script src="find.js" defer></script>
+{{ $index := partial "search-index.html" . | jsonify | resources.FromString "search.json" | fingerprint }}
+<p id="search-status" role="status"></p>
+<noscript><p>Search needs JavaScript. Please use the menu instead.</p></noscript>
+<ul id="results" data-index="{{ $index.RelPermalink }}"></ul>
+{{ end }}

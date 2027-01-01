@@ -1,0 +1,14 @@
+{{ $page := . }}
+<header class="sidebar">
+  <div class="sidebar-top">
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <a class="site-name" href="{{ site.Home.RelPermalink }}">{{ site.Params.shortName }}</a>
+  </div>
+  <nav id="site-nav" aria-label="Main">
+    <ul>
+      {{ range site.Menus.main }}
+      <li><a href="{{ .URL }}"{{ if $page.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+      {{ end }}
+    </ul>
+  </nav>
+</header>

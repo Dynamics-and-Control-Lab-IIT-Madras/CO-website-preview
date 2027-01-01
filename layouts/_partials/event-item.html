@@ -1,0 +1,6 @@
+<li id="{{ anchorize .title }}">
+  <h3>{{ .title }}</h3>
+  <p class="note">{{ .when }}</p>
+  <p>{{ .description }}</p>
+  {{ with .link }}<p><a href="{{ . }}">{{ . }}</a></p>{{ end }}
+</li>

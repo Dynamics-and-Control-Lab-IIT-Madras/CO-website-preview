@@ -1,0 +1,6 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+<h2>Faculty websites</h2>
+<ul>{{ range where hugo.Data.faculty "group" "Faculty" }}{{ $n := .name }}{{ range first 1 .links }}<li><a href="{{ .url }}">{{ $n }}</a></li>{{ end }}{{ end }}</ul>
+{{ end }}

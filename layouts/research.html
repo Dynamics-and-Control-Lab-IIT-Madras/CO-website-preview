@@ -1,0 +1,7 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+{{ range hugo.Data.research }}
+<section id="{{ anchorize .title }}"><h2>{{ .title }}</h2><p>{{ .text }}</p></section>
+{{ end }}
+{{ end }}

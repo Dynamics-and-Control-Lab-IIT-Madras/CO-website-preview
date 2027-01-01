@@ -1,0 +1,13 @@
+# Home page slideshow. image: a file in assets/images/slides/.
+- image: autonomous-cars.jpg
+  alt: Four small autonomous cars on a floor marked with lanes, a traffic light and a stop sign
+- image: mobile-robots.jpg
+  alt: Wheeled and spherical mobile robots on the lab floor
+- image: robot-fleet.jpg
+  alt: A fleet of small black mobile robots on a table
+- image: group.jpeg
+  alt: Members of the group standing together
+- image: lab-setup.jpg
+  alt: Laboratory control experiment with a power module
+- image: conference-group.jpg
+  alt: Group photo outside an event venue

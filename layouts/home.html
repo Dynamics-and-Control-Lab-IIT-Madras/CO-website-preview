@@ -1,0 +1,20 @@
+{{ define "main" }}
+<div class="home">
+  <aside>
+    <figure></figure>
+    <h2>News &amp; events</h2>
+    {{ partial "updates.html" "home" }}
+  </aside>
+  <article>
+    <h1>About the group</h1>
+    {{ $intro := split .Plain ". " }}
+    {{ if gt (len $intro) 1 }}
+      <p class="intro">{{ index $intro 0 }}.</p>
+      <details class="about-extra" id="about"><summary>More about the group</summary>
+        <p>{{ delimit (after 1 $intro) ". " }}</p>
+      </details>
+    {{ else }}{{ .Content }}{{ end }}
+    <ul>{{ range hugo.Data.research }}<li><strong><a href="research.html#{{ anchorize .title }}">{{ .title }}.</a></strong> {{ .text }}</li>{{ end }}</ul>
+  </article>
+</div>
+{{ end }}

@@ -1,0 +1,40 @@
+baseURL = "https://ee.iitm.ac.in/dynamic-control/"
+title = "Control and Optimization Group"
+uglyURLs = true                      # keeps addresses like students.html
+disableKinds = ["taxonomy", "term", "rss"]
+
+[params]
+  shortName = "Control & Optimization"
+  department = "Department of Electrical Engineering"
+  institute = "Indian Institute of Technology Madras"
+  description = "Control and Optimization Group, Department of Electrical Engineering, IIT Madras"
+
+# Header links in display order. People contains faculty, students and alumni.
+[[menus.main]]
+  name = "Home"
+  weight = 10
+  pageRef = "/"
+[[menus.main]]
+  name = "Research"
+  weight = 20
+  pageRef = "/research"
+[[menus.main]]
+  name = "People"
+  weight = 30
+  identifier = "people"
+[[menus.main]]
+  name = "Publications"
+  weight = 40
+  pageRef = "/publications"
+[[menus.main]]
+  name = "Events"
+  weight = 50
+  pageRef = "/events"
+[[menus.main]]
+  name = "Prospective Students"
+  weight = 60
+  pageRef = "/prospective"
+[[menus.main]]
+  name = "Contact"
+  weight = 70
+  pageRef = "/contact"

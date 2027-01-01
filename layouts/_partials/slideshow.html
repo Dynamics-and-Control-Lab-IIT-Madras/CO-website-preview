@@ -1,0 +1,16 @@
+{{ $slides := hugo.Data.slides }}
+<section class="slideshow" aria-label="Photos of the group and lab">
+  <div class="slides">
+    {{ range $i, $s := $slides }}
+      {{ $path := printf "images/slides/%s" $s.image }}
+      {{ with resources.Get $path }}
+        {{ $img := .Fill "1280x720 Center q82" }}
+        <img class="slide{{ if eq $i 0 }} is-active{{ end }}" src="{{ $img.RelPermalink }}" width="1280" height="720" alt="{{ $s.alt }}"{{ if $i }} loading="lazy"{{ end }}>
+      {{ else }}{{ errorf "Slide not found: assets/%s" $path }}{{ end }}
+    {{ end }}
+  </div>
+  <div class="slide-controls" hidden>
+    <button type="button" class="slide-pause">Pause</button>
+    {{ range $i, $s := $slides }}<button type="button" class="dot" aria-label="Show photo {{ add $i 1 }}"{{ if eq $i 0 }} aria-current="true"{{ end }}></button>{{ end }}
+  </div>
+</section>

@@ -1,0 +1,163 @@
+# Graduated students. degree: Ph.D, M.S. or M.Tech.
+- name: Leena Vachhani
+  degree: Ph.D
+  year: 2008
+  advisors:
+  - Dr. Arun D. Mahindrakar
+  - Dr. K. Sridharan
+  thesis: Sensor-based generalized Voronoi digram construction by a mobile robot-new algorithms and architectures
+- name: Vijay M.
+  degree: Ph.D
+  year: 2014
+  advisors:
+  - Dr. Arun D. Mahindrakar
+  thesis: Smooth Asymptotic Stabilization of Position and Reduced Attitude for Nonholonomic Mobile Robots
+- name: Akshit Saradagi
+  degree: Ph.D
+  year: 2021
+  advisors:
+  - Dr. Arun D. Mahindrakar
+  thesis: Formation control laws and event-based position stabilization for mobile inverted pendulum robots
+- name: Rejitha R
+  degree: Ph.D
+  year: 2022
+  advisors:
+  - Dr. Arun D. Mahindrakar
+  thesis: Dynamical System Approaches to solve Convex Optimization Problems
+- name: Shamik Bhattacharyya
+  degree: Ph.D
+  year: 2024
+  advisors:
+  - Dr. Rachel Kalpana Kalaimani
+- name: Subhadeep Kumar
+  degree: Ph.D
+  advisors:
+  - Dr. Ramkrishna Pasumarthy
+- name: Soumyajit Chakraborty
+  degree: Ph.D
+- name: Rama Seshan C.
+  degree: Ph.D
+  year: 2024
+  advisors:
+  - Dr. Arun D. Mahindrakar
+  - Prof. Ravi N. Banavar IITB (SYSCON)
+  thesis: Geometric methods for control, consensus and synchronization in Lie groups
+- name: Partha Sarathi Mohapatra
+  degree: Ph.D
+  year: 2024
+  advisors:
+  - Dr. Puduru Viswanadha Reddy
+  thesis: Dynamic games with coupled inequality constraints
+- name: Moirangthem Sailash Singh
+  degree: Ph.D
+  year: 2024
+  advisors:
+  - Dr. Ramkrishna Pasumarthy
+- name: Aniruddha Roy
+  degree: Ph.D
+  year: 2024
+  advisors:
+  - Dr. Puduru Viswanadha Reddy
+  thesis: Guaranteed cost equilibria in infinite horizon linear-quadratic differential games
+- name: Anik Kumar Paul
+  degree: Ph.D
+  year: 2024
+  advisors:
+  - Dr. Arun D. Mahindrakar
+  - Dr. Rachel Kalpana Kalaimani
+  thesis: 'Analysis of Stochastic Mirror Descent Algorithms: Bridging Continuous and Discrete Domains'
+- name: Karthik Shenoy
+  degree: Ph.D
+  year: 2026
+  advisors:
+  - Dr. Arun D. Mahindrakar
+  thesis: Safety Critical Control and Optimization
+- name: Maruthi R
+  degree: M.S.
+  year: 2009
+  advisors:
+  - Dr. Arun D. Mahindrakar
+  thesis: 'Robust stabilization using time-scaling and Lyapunov redesign: The mobile inverted pendulum and the ball on a beam system'
+- name: Sai Pushpak
+  degree: M.S.
+  year: 2014
+  advisors:
+  - Dr. Arun D. Mahindrakar
+  thesis: Semistability analysis of second-order dynamical systems
+- name: Kruthika H A
+  degree: M.S.
+  year: 2015
+  advisors:
+  - Dr. Arun D. Mahindrakar
+  - Dr. Ramkrishna Pasumarthy
+  thesis: Stability analysis of nonlinear time-delayed systems with applications to biological models
+- name: Shubajit Mondal
+  degree: M.S.
+  year: 2017
+  advisors:
+  - Dr. Puduru Viswanadha Reddy
+  thesis: Study of hierarchical decision making in linear quadratic difference games with constraints
+- name: Aathira Prasad
+  degree: M.S.
+  year: 2018
+  advisors:
+  - Dr. Puduru Viswanadha Reddy
+  thesis: Dynamic potential games with inequality constraints
+- name: Suryaprakash
+  degree: M.S.
+  year: 2019
+  advisors:
+  - Dr. Arun D. Mahindrakar
+  thesis: 'Epidemic spreading models on networks: Analysis and control'
+- name: Sreeshma M
+  degree: M.S.
+  year: 2019
+  advisors:
+  - Dr. Arun D. Mahindrakar
+  - Dr. Ramkrishna Pasumarthy
+  thesis: Modelling, design and control of non-isolated single-input multi-output Zeta-Buck-Boost converter
+- name: Utsav Sadana (Collaborating Ph.D. Student)
+  degree: M.S.
+  year: 2021
+  advisors:
+  - Dr. Puduru Viswanadha Reddy
+  thesis: Essays on differential games with impulse control
+- name: Bharath Manvi
+  degree: M.S.
+  year: 2022
+  advisors:
+  - Dr. Arun D. Mahindrakar
+  - Dr. Bharath Bhikkaji
+  thesis: Simultaneous beamforming and trajectory tracking in a multi-agent formation
+- name: C. Sravya
+  degree: M.S.
+  year: 2025
+  advisors:
+  - Dr. Arun D. Mahindrakar
+  thesis: AIMD with time-varying resource, saturation constraints and its application to EV charging
+- name: Swetha Avulapati
+  degree: M.S.
+  year: 2025
+  advisors:
+  - Dr. Arun D. Mahindrakar
+- name: Anannyaa Pathak
+  degree: M.Tech
+  year: 2024
+  advisors:
+  - Dr. K. Sridharan
+- name: Ankit S. Barsagade
+  degree: M.Tech
+  year: 2024
+- name: Jeevan Lal
+  degree: M.Tech
+  year: 2025
+- name: Pooja
+  degree: M.Tech
+  year: 2025
+  advisors:
+  - Dr. Rachel Kalpana Kalaimani
+- name: Hari Shankar
+  degree: M.Tech
+  year: 2025
+  advisors:
+  - Dr. Arun D. Mahindrakar

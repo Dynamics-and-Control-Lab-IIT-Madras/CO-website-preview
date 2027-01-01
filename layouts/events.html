@@ -1,0 +1,5 @@
+{{ define "main" }}
+<h1>News &amp; events</h1>
+{{ .Content }}
+<ul class="events">{{ range sort hugo.Data.events "date" "desc" }}{{ partial "event-item.html" . }}{{ end }}</ul>{{ partial "updates.html" "events" }}
+{{ end }}

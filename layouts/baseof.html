@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><base href="{{ site.Home.RelPermalink }}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="favicon.png"><title>{{ .Title }} | Control &amp; Optimization Group | IIT Madras</title>
+<link rel="stylesheet" href="style.css"><body><header class="wrap"><a class="brand" href="index.html"><img id="logo" src="concentric-co.svg" alt=""><div><strong>{{ site.Params.shortName }} Group</strong><span>{{ site.Params.department }}, IIT Madras</span></div></a>
+<a href="search.html" id="search" aria-label="Search site"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7.5"/><path d="M16 16L22 22"/></svg></a></header>
+<nav><div class="wrap">
+{{ range site.Menus.main }}
+  {{ if eq .Identifier "people" }}
+    <details id="people"><summary>{{ .Name }}</summary><div>
+      <a href="faculty.html">Faculty</a><a href="students.html">Current Students</a><a href="alumni.html">Alumni</a>
+    </div></details>
+  {{ else }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}
+{{ end }}
+</div></nav>
+<main class="wrap {{ if in (slice "faculty" "students" "alumni") .Layout }}directory{{ end }}">
+{{ if not .IsHome }}<article>{{ end }}
+{{ block "main" . }}{{ end }}
+{{ if not .IsHome }}</article>{{ end }}
+</main>
+<footer class="wrap"><p>© EE-7, {{ site.Title }}<br>{{ site.Params.department }}, {{ site.Params.institute }}</p><details><summary>Preview settings</summary><div><label>Logo <select id="symbol"><option value="concentric-co">Concentric CO</option><option value="split-circle">Split Circle</option></select></label>
+<label>Navigation <select id="colour"><option value="#EAF2FA">Ice blue</option><option value="#F1F2F3">Silver grey</option></select></label></div></details></footer>
+
+{{ $slides := slice }}
+{{ range hugo.Data.slides }}
+  {{ $alt := .alt }}
+  {{ with resources.Get (printf "images/slides/%s" .image) }}
+    {{ $slides = $slides | append (dict "image" .RelPermalink "alt" $alt) }}
+  {{ end }}
+{{ end }}
+<script>const db = {{ dict "slides" $slides | jsonify | safeJS }};</script>
+<script src="site.js"></script></body></html>

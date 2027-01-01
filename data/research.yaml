@@ -1,0 +1,9 @@
+# Research areas, shown on the Research page.
+- title: Network systems
+  text: Network identification and reconstruction from data, network design and optimization for control, Information transfer in networks.
+- title: Optimization
+  text: Dynamic system approach to solving convex optimization problems. Online distributed optimization.
+- title: Multi-robot systems
+  text: Multi-robot systems with focus on rendezvous amidst constraints and digital design for robotics and other applications are among areas of interest to the group. Trajectory tracking, event-triggered and beam-forming in multi-agent robotic networks.
+- title: Control systems and decision sciences
+  text: Control systems and decision sciences (game theory and optimization) with applications in the analysis of engineering and economic systems.

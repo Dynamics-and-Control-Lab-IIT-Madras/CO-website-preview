@@ -1,0 +1,14 @@
+{{/* Cropped photo of a person, or their initials when there is none. Call with a person entry. */}}
+{{ $img := false }}
+{{ with .photo }}
+  {{ $path := printf "images/people/%s" . }}
+  {{ $img = resources.Get $path }}
+  {{ if not $img }}{{ errorf "Photo not found: assets/%s" $path }}{{ end }}
+{{ end }}
+{{ if $img }}
+  {{ $small := $img.Fill (printf "320x384 %s q85" (.anchor | default "Top")) }}
+  <img class="portrait" src="{{ $small.RelPermalink }}" width="160" height="192" alt="{{ .name }}" loading="lazy">
+{{ else }}
+  {{ $words := split (replaceRE `^Dr\.\s*` "" .name) " " }}
+  <div class="portrait initials" aria-hidden="true">{{ range first 2 $words }}{{ substr . 0 1 }}{{ end }}</div>
+{{ end }}

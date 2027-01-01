@@ -1,0 +1,10 @@
+# date (YYYY-MM-DD) is used for sorting; when is the text shown on the page.
+- title: The Eleventh Indian Control Conference (ICC-12)
+  date: '2027-01-11'
+  when: January 11-13, 2027
+  description: The conference will be held at Indian Institute of Technology (IIT) Kharagpur, Kharagpur, 11-13 Jan. 2027. Consider submitting your best work.
+  link: https://controlsociety.org/icc/
+- title: M.S./Ph.D. Orientation Session
+  date: '2026-07-07'
+  when: July 07, 2026
+  description: The session will provide an opportunity to interact with the faculty members and the current MS/PhD students in the group. The orientation will be held in room number ESB 207B at 3:30pm.

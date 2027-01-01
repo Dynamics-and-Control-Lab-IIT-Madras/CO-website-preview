@@ -1,0 +1,12 @@
+{{ define "main" }}
+<h1>Current Students</h1>
+{{ .Content }}
+{{ range slice "PhD" "MS" "MTech/DD" }}
+  {{ with where hugo.Data.students "program" . }}
+  <section>
+    <h2>{{ (index . 0).program }} Students</h2>
+    <div class="students">{{ range . }}{{ partial "student-card.html" . }}{{ end }}</div>
+  </section>
+  {{ end }}
+{{ end }}
+{{ end }}

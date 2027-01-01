@@ -1,0 +1,18 @@
+{{ $events := sort hugo.Data.events "date" "desc" }}
+{{ $mode := . }}
+{{ if eq $mode "home" }}
+  {{ range first 5 $events }}
+    <a class="news" href="events.html#{{ anchorize .title }}"><time>{{ .when }}</time><span>{{ .title }}</span></a>
+  {{ end }}
+{{ else }}<h2>Graduations</h2>{{ end }}
+{{ $remaining := sub 5 (len $events) }}
+{{ range slice "Ph.D" "M.S." "M.Tech" }}
+  {{ $group := where hugo.Data.alumni "degree" . }}
+  {{ $dated := slice }}{{ range $group }}{{ if .year }}{{ $dated = $dated | append . }}{{ end }}{{ end }}
+  {{ if or (ne $mode "home") (gt $remaining 0) }}
+    {{ range first 1 (sort $dated "year" "desc") }}
+      <a class="news" href="alumni.html#{{ anchorize .name }}"><time>{{ .year }}</time><span>{{ .name }} · {{ .degree }} graduate</span></a>
+      {{ $remaining = sub $remaining 1 }}
+    {{ end }}
+  {{ end }}
+{{ end }}

@@ -1,0 +1,4 @@
+<footer class="site-footer">
+  <p>&copy; EE-7, {{ site.Title }}<br>{{ site.Params.department }}, {{ site.Params.institute }}</p>
+  {{ with resources.Get "images/logo.png" }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Control and Optimization Group logo">{{ end }}
+</footer>

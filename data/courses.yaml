@@ -1,0 +1,33 @@
+# Courses offered by the group.
+- title: Linear Dynamical Systems
+  code: EE5413
+- title: Nonlinear Systems Analysis
+  code: EE6415
+- title: Synthesis of Control Systems
+  code: EE5411
+- title: Math Methods in Systems Engineering
+  code: EE5412
+- title: Optimal Control
+  code: EE6412
+- title: 'Dynamic Games: Theory and applications'
+  code: EE6418
+- title: Stochastic Control
+  code: EE6432
+- title: Convex Optimization
+  code: EE5121
+- title: Geometric Nonlinear Control Theory
+  code: EE6419
+- title: Fundamentals of Linear Optimization
+  code: EE6430
+- title: Distributed Optimization for Control
+  code: EE6433
+- title: DSP Architectures & Embedded Systems
+  code: EE5331
+- title: Nonsmooth analysis in control and optimization
+  code: EE6431
+- title: Advanced EE Laboratory
+  code: EC4000
+- title: Allied Topics in Control Systems
+  code: EE6417
+- title: Data Driven Control and Learning
+  code: EE6434

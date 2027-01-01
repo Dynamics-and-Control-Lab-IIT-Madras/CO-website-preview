@@ -1,0 +1,8 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+{{ range $i, $group := slice "Faculty" "Adjunct Faculty" }}
+  {{ if $i }}<h2>{{ $group }}</h2>{{ end }}
+  <div class="faculty">{{ range where hugo.Data.faculty "group" $group }}{{ partial "faculty-card.html" . }}{{ end }}</div>
+{{ end }}
+{{ end }}

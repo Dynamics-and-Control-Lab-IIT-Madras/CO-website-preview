@@ -1,0 +1,10 @@
+<article class="profile" id="{{ anchorize .name }}">
+  {{ partial "photo.html" . }}
+  <div>
+    <h3>{{ .name }}</h3>
+    {{ $parts := split (trim .bio " \n") "\n\n" }}
+    {{ index $parts 0 | markdownify }}
+    {{ if gt (len $parts) 1 }}<details><summary>Full biography</summary>{{ delimit (after 1 $parts) "\n\n" | markdownify }}</details>{{ end }}
+    {{ with .links }}<p class="links">{{ range $i, $l := . }}{{ if $i }} · {{ end }}<a href="{{ .url }}">{{ .label }}</a>{{ end }}</p>{{ end }}
+  </div>
+</article>

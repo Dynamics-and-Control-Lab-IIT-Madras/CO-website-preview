@@ -1,0 +1,33 @@
+{{/* Returns the list of everything that search can find. main.js reads it. */}}
+{{ $items := slice }}
+{{ $faculty := "faculty.html" | relURL }}
+{{ $students := "students.html" | relURL }}
+{{ range hugo.Data.faculty }}
+  {{ $items = $items | append (dict "title" .name "kind" .group "text" (.bio | markdownify | plainify | htmlUnescape) "url" (printf "%s#%s" $faculty (anchorize .name))) }}
+{{ end }}
+{{ range hugo.Data.students }}
+  {{ $text := delimit (complement (slice "") (slice (.note | default "") (delimit (.advisors | default slice) ", ") (.research | default ""))) " · " }}
+  {{ $items = $items | append (dict "title" .name "kind" (printf "%s student" .program) "text" $text "url" (printf "%s#%s" $students (anchorize .name))) }}
+{{ end }}
+{{ range hugo.Data.alumni }}
+  {{ $text := delimit (complement (slice "") (slice (.year | default "" | string) (delimit (.advisors | default slice) ", ") (.thesis | default ""))) " · " }}
+  {{ $items = $items | append (dict "title" .name "kind" (printf "%s graduate" .degree) "text" $text "url" (printf "%s#%s" ("alumni.html" | relURL) (anchorize .name))) }}
+{{ end }}
+{{ range hugo.Data.research }}
+  {{ $items = $items | append (dict "title" .title "kind" "Research area" "text" .text "url" (printf "%s#%s" ("research.html" | relURL) (anchorize .title))) }}
+{{ end }}
+{{ range hugo.Data.courses }}
+  {{ $items = $items | append (dict "title" .title "kind" "Course" "text" .code "url" (printf "%s#%s" ("prospective.html" | relURL) (anchorize .code))) }}
+{{ end }}
+{{ range hugo.Data.degrees }}
+  {{ $items = $items | append (dict "title" .title "kind" "Degree" "text" .text "url" (printf "%s#%s" ("prospective.html" | relURL) (anchorize .title))) }}
+{{ end }}
+{{ range hugo.Data.events }}
+  {{ $items = $items | append (dict "title" .title "kind" "Event" "text" (printf "%s %s" .when .description) "url" (printf "%s#%s" ("events.html" | relURL) (anchorize .title))) }}
+{{ end }}
+{{ range append site.RegularPages (slice site.Home) }}
+  {{ if ne .Layout "search" }}
+    {{ $items = $items | append (dict "title" .Title "kind" "Page" "text" (.Plain | htmlUnescape) "url" .RelPermalink) }}
+  {{ end }}
+{{ end }}
+{{ return $items }}

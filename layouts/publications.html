@@ -1,0 +1,8 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>{{ .Content }}
+{{ range hugo.Data.faculty }}
+  {{ $name := .name }}
+  {{ range .links }}{{ if eq .label "Google Scholar" }}<p><a href="{{ .url }}">{{ $name }}</a></p>{{ end }}{{ end }}
+{{ end }}
+<a href="faculty.html">All faculty websites</a>
+{{ end }}
