@@ -3,26 +3,26 @@ for(const [id,change] of [['symbol',v=>$('#logo').src=v+'.svg'],['colour',v=>doc
  const field=$('#'+id);if(!field)continue;if(localStorage[id])field.value=localStorage[id];change(field.value);field.onchange=()=>{localStorage[id]=field.value;change(field.value);scrollTo(0,0)}
 }
 const slides=[db.slides.at(-1),...db.slides.slice(0,-1)]
-function slide(i){
- const s=slides[i];$('figure').innerHTML='<button class="slide" aria-label="Next photograph"><img src="'+s.image+'" alt="'+esc(s.alt)+'"></button><figcaption><span>'+esc(s.alt)+'</span><div class="dots">'+slides.map((a,n)=>'<button aria-label="Show photo '+(n+1)+'" class="'+(i===n?'on':'')+'"></button>').join('')+'</div></figcaption>'
-}
 document.addEventListener('click',e=>{if(!e.target.closest('#people'))$('#people').open=false})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#people').open=false})
+// Slideshow: the photos and controls are created once, then only shown or hidden, so the page does not move
 if($('figure')){
+ $('figure').innerHTML='<button class="slide" aria-label="Next photograph">'+slides.map(s=>'<img src="'+esc(s.image)+'" alt="'+esc(s.alt)+'">').join('')+'</button><figcaption><span></span><div class="dots"><button class="play"></button>'+slides.map((s,n)=>'<button class="dot" aria-label="Show photo '+(n+1)+'"></button>').join('')+'</div></figcaption>'
+ const photos=document.querySelectorAll('.slide img'),dots=document.querySelectorAll('.dot'),button=$('.play')
  let current=0, timer
- const button=document.createElement('button')
- button.className='play'
  function show(n){
-  current=n; slide(n)
-  $('.dots').prepend(button)
-  $('.slide').onclick=()=>{play(false);show((n+1)%slides.length);$('.slide').focus({preventScroll:true})}
-  document.querySelectorAll('.dots button:not(.play)').forEach((b,i)=>b.onclick=()=>{play(false);show(i);$('.dots .on').focus({preventScroll:true})})
+  current=n
+  photos.forEach((p,i)=>p.classList.toggle('on',i===n))
+  dots.forEach((d,i)=>d.classList.toggle('on',i===n))
+  $('figcaption span').textContent=slides[n].alt
  }
  function play(on){
   clearInterval(timer)
   timer=on?setInterval(()=>show((current+1)%slides.length),5000):null
   button.textContent=on?'Pause':'Play'
  }
+ $('.slide').onclick=()=>{play(false);show((current+1)%slides.length)}
+ dots.forEach((d,i)=>d.onclick=()=>{play(false);show(i)})
  button.onclick=()=>play(!timer)
  show(0);play(!matchMedia('(prefers-reduced-motion: reduce)').matches)
 }
