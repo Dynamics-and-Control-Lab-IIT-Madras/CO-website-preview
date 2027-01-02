@@ -1,7 +1,16 @@
 {{ define "main" }}
 <h1>{{ .Title }}</h1>
-{{ .Content }}
+<div class="lead">{{ .Content }}</div>
+<div class="grid two">
 {{ range hugo.Data.research }}
-<section id="{{ anchorize .title }}"><h2>{{ .title }}</h2><p>{{ .text }}</p></section>
+<section class="cell" id="{{ anchorize .title }}"><h2>{{ .title }}</h2><p>{{ .text }}</p></section>
 {{ end }}
+</div>
+<h2>In the lab</h2>
+<div class="photos">
+{{ range where hugo.Data.slides "image" "in" (slice "mobile-robots.jpg" "autonomous-cars.jpg" "lab-setup.jpg") }}
+  {{ $alt := .alt }}
+  {{ with resources.Get (printf "images/slides/%s" .image) }}{{ with .Fill "800x500 q82" }}<div><img src="{{ .RelPermalink }}" width="800" height="500" alt="" loading="lazy"><p>{{ $alt }}</p></div>{{ end }}{{ end }}
+{{ end }}
+</div>
 {{ end }}

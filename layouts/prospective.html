@@ -3,7 +3,7 @@
 <blockquote><p>{{ .Params.quote }}</p><cite>{{ .Params.quoteAuthor }}</cite></blockquote>
 {{ .Content }}
 <h2>Degrees Offered</h2>
-<dl class="degrees">{{ range hugo.Data.degrees }}<div id="{{ anchorize .title }}"><dt>{{ .title }}</dt><dd>{{ .text }}</dd></div>{{ end }}</dl>
+<dl class="grid four">{{ range hugo.Data.degrees }}<div class="cell" id="{{ anchorize .title }}"><dt>{{ .title }}</dt><dd>{{ .text }}</dd></div>{{ end }}</dl>
 <h2>Courses Offered</h2>
-<ul class="courses">{{ range hugo.Data.courses }}<li id="{{ anchorize .code }}">{{ .title }} ({{ .code }})</li>{{ end }}</ul>
+<ul class="courses">{{ range hugo.Data.courses }}<li id="{{ anchorize .code }}"><code>{{ .code }}</code> {{ .title }}</li>{{ end }}</ul>
 {{ end }}

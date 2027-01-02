@@ -1,8 +1,8 @@
 {{ define "main" }}<h1>{{ .Title }}</h1>{{ .Content }}
+<p class="jump">{{ range slice "Ph.D" "M.S." "M.Tech" }}<a class="button" href="alumni.html#{{ anchorize . }}">{{ . }}</a>{{ end }}</p>
 <section>
-  
   {{ range slice "Ph.D" "M.S." "M.Tech" }}
-  <h3>{{ . }}</h3>
+  <h2 id="{{ anchorize . }}">{{ . }}</h2>
   <div class="scroll" tabindex="0" role="region" aria-label="{{ . }} graduates">
     <table>
       <thead><tr><th scope="col">Year</th><th scope="col">Name</th><th scope="col">Faculty Advisor</th><th scope="col">Thesis Topic</th></tr></thead>

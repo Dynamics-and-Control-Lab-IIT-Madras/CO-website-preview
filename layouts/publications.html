@@ -1,8 +1,12 @@
 {{ define "main" }}
-<h1>{{ .Title }}</h1>{{ .Content }}
+<h1>{{ .Title }}</h1>
+<div class="lead">{{ .Content }}</div>
+<ul class="rows">
 {{ range hugo.Data.faculty }}
-  {{ $name := .name }}
-  {{ range .links }}{{ if eq .label "Google Scholar" }}<p><a href="{{ .url }}">{{ $name }}</a></p>{{ end }}{{ end }}
+  {{ $person := . }}{{ $link := false }}
+  {{ range .links }}{{ if not $link }}{{ $link = . }}{{ end }}{{ end }}
+  {{ range .links }}{{ if eq .label "Google Scholar" }}{{ $link = . }}{{ end }}{{ end }}
+  {{ with $link }}<li><a href="{{ .url }}">{{ partial "photo.html" $person }}<span><strong>{{ $person.name }}</strong><small>{{ .label }}</small></span></a></li>{{ end }}
 {{ end }}
-<a href="faculty.html">All faculty websites</a>
+</ul>
 {{ end }}

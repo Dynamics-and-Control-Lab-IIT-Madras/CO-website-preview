@@ -1,5 +1,13 @@
 {{ define "main" }}
 <h1>News &amp; events</h1>
 {{ .Content }}
-<ul class="events">{{ range sort hugo.Data.events "date" "desc" }}{{ partial "event-item.html" . }}{{ end }}</ul>{{ partial "updates.html" "events" }}
+<ul class="events">{{ range sort hugo.Data.events "date" "desc" }}
+<li id="{{ anchorize .title }}">
+  {{ $d := time.AsTime .date }}<div class="date" aria-hidden="true"><b>{{ $d.Format "2" }}</b>{{ $d.Format "Jan 2006" }}</div>
+  <div><h3>{{ .title }}</h3>
+  <p class="when">{{ .when }}</p>
+  <p>{{ .description }}</p>
+  {{ with .link }}<p><a class="button" href="{{ . }}">Event website</a></p>{{ end }}</div>
+</li>
+{{ end }}</ul>{{ partial "updates.html" "events" }}
 {{ end }}
