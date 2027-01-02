@@ -1,5 +1,4 @@
 {{ define "main" }}
-<h1>Current Students</h1>
 {{ .Content }}
 {{ range slice "PhD" "MS" "MTech/DD" }}
   {{ with where hugo.Data.students "program" . }}

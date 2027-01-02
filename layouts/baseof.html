@@ -1,17 +1,22 @@
 <!doctype html><html lang="en"><base href="{{ site.Home.RelPermalink }}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="favicon.png"><title>{{ .Title }} | Control &amp; Optimization Group | IIT Madras</title>
-<link rel="preload" href="Lato-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="Lato-Bold.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css"><body><header class="wrap"><div class="brand"><a href="index.html" tabindex="-1" aria-hidden="true"><img id="logo" width="72" height="72" src="concentric-co.svg" alt=""></a><div><a href="index.html"><strong>{{ site.Params.shortName }} Group</strong></a><span><a href="https://ee.iitm.ac.in/">{{ site.Params.department }}</a>, <a href="https://www.iitm.ac.in/">IIT Madras</a></span></div></div>
+<link rel="preload" href="Roboto.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css"><body><header class="wrap"><div class="brand"><a href="index.html" tabindex="-1" aria-hidden="true"><img id="logo" width="72" height="72" src="concentric-co.svg" alt=""></a><div><a href="index.html"><strong>{{ site.Params.shortName }} Group</strong></a><span><a href="https://ee.iitm.ac.in/">{{ site.Params.department }}</a>, <a href="https://www.iitm.ac.in/">IIT Madras</a></span></div></div>
 <a href="search.html" id="search" aria-label="Search site"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7.5"/><path d="M16 16L22 22"/></svg></a></header>
+{{ $people := in (slice "faculty" "students" "alumni") .Layout }}
 <nav><div class="wrap">
 {{ range site.Menus.main }}
   {{ if eq .Identifier "people" }}
-    <details id="people"><summary>{{ .Name }}</summary><div>
-      <a href="faculty.html">Faculty</a><a href="students.html">Current Students</a><a href="alumni.html">Alumni</a>
-    </div></details>
-  {{ else }}<a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} class="current" aria-current="page"{{ end }}>{{ .Name }}</a>{{ end }}
+    <a id="people" href="faculty.html"{{ if $people }} class="current" aria-current="true"{{ end }}><span data-t="{{ .Name }}">{{ .Name }}</span></a>
+  {{ else }}<a href="{{ .URL }}"{{ if $.IsMenuCurrent "main" . }} class="current" aria-current="page"{{ end }}><span data-t="{{ .Name }}">{{ .Name }}</span></a>{{ end }}
 {{ end }}
 </div></nav>
-<main class="wrap {{ if in (slice "faculty" "students" "alumni") .Layout }}directory{{ end }}">
+<main class="wrap {{ if $people }}directory{{ end }}">
 {{ if not .IsHome }}<article>{{ end }}
+{{ if $people }}
+<h1>People</h1>
+<div class="tabs" role="navigation" aria-label="People">
+  {{ range slice (slice "faculty" "Faculty") (slice "students" "Current Students") (slice "alumni" "Alumni") }}<a href="{{ index . 0 }}.html"{{ if eq (index . 0) $.Layout }} class="on" aria-current="page"{{ end }}><span data-t="{{ index . 1 }}">{{ index . 1 }}</span></a>{{ end }}
+</div>
+{{ end }}
 {{ block "main" . }}{{ end }}
 {{ if not .IsHome }}</article>{{ end }}
 </main>

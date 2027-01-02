@@ -1,5 +1,4 @@
 {{ define "main" }}
-<h1>{{ .Title }}</h1>
 {{ .Content }}
 {{ range $i, $group := slice "Faculty" "Adjunct Faculty" }}
   {{ if $i }}<h2>{{ $group }}</h2>{{ end }}

@@ -1,4 +1,4 @@
-{{ define "main" }}<h1>{{ .Title }}</h1>{{ .Content }}
+{{ define "main" }}{{ .Content }}
 <p class="jump">{{ range slice "Ph.D" "M.S." "M.Tech" }}<a class="button" href="alumni.html#{{ anchorize . }}">{{ . }}</a>{{ end }}</p>
 <section>
   {{ range slice "Ph.D" "M.S." "M.Tech" }}
