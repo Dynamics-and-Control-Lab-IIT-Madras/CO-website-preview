@@ -1,30 +1,47 @@
-# Current students. program: PhD, MS or MTech/DD. Optional: photo, note, advisors, research, website,
-# anchor (which part of the photo to keep when cropping: Top, TopLeft, TopRight, Center...).
+# Current students, in the order shown on the page. The page always shows Advisor, Research topic
+# and Joined; anything left empty here is shown as a blank. Copy an entry to add a student, for example:
+#
+# - name: Full Name
+#   program: PhD                  (PhD, MS or MTech/DD)
+#   joined: July 2023             (month and year; leave empty if not known yet)
+#   photo: full-name.jpg          (a file in assets/images/people/; leave out to show initials)
+#   advisors:
+#   - Dr. First Advisor
+#   - Dr. Second Advisor
+#   research: Research topic in a few words
+#   website: https://...          (optional; the name becomes a link)
+#   anchor: TopLeft               (optional; the part of the photo to keep: Top, TopLeft, TopRight, Center)
+
 - name: Varatharajan M
   program: PhD
+  joined:
   photo: varatharajan-m.jpg
   advisors:
   - Dr. Bharath Bhikkaji
   research: Dynamic Path planning
 - name: Nambala Ramsai
   program: PhD
+  joined:
   photo: nambala-ramsai.jpg
   advisors:
   - Dr. K. Sridharan
   research: Sensor fusion, FPGA, Robotics
 - name: Aaditya Kumar
   program: PhD
+  joined:
   photo: aaditya-kumar.jpg
-  note: Prime Minister's Research Fellow
+  advisors:
   research: Evolutionary Game Theory and Optimal Control
 - name: Niteesh Myneni
   program: PhD
+  joined:
   photo: niteesh-myneni.jpg
   advisors:
   - Dr. Bharath Bhikkaji
   research: Optimization problems in VLSI design
 - name: Mathiyazhagan P
   program: PhD
+  joined:
   photo: mathiyazhagan-p.jpg
   advisors:
   - Dr. Arun D. Mahindrakar
@@ -32,45 +49,55 @@
   research: Optimal Control and Dynamic Trajectory planning
 - name: Aandrew Baggio S
   program: PhD
+  joined:
   photo: aandrew-baggio-s.jpg
+  advisors:
   research: graph theory, spectral graph theory in synchronization of dynamical networks
 - name: Sowmya J
   program: PhD
+  joined:
   photo: sowmya-j.jpg
+  advisors:
+  research:
 - name: Abinash Agasti
   program: PhD
+  joined:
   photo: abinash-agasti.jpg
-  note: Prime Minister's Research Fellow
   advisors:
   - Dr. Bharath Bhikkaji
   research: Multiplayer Reach-Avoid Games
   website: http://sites.google.com/view/abinashagasti
 - name: Vasumathi R
   program: PhD
+  joined:
   photo: vasumathi-r.jpg
   advisors:
   - Dr. Ramkrishna Pasumarthy
   research: Vehicular networking using IoT and cloud Computing
 - name: Arjundas K
   program: PhD
+  joined:
   photo: arjundas-k.jpg
   advisors:
   - Dr. Bharadwaj Satchidanandan
   research: Control and economics of next generation powergrids
 - name: Kalyanam Suryanarayana
   program: PhD
+  joined:
   photo: kalyanam-suryanarayana.jpg
   advisors:
   - Dr. K. Sridharan
   research: Care Robotics, Finite Field Multipliers, Sensor Fusion, Computer Vision
 - name: Chakravarthi Jada
   program: PhD
+  joined:
   photo: chakravarthi-jada.jpg
   advisors:
   - Dr. Ramkrishna Pasumarthy
   research: Information Transfer Control in Dynamic Networks
 - name: Aman Thakur
   program: PhD
+  joined:
   photo: aman-thakur.jpg
   advisors:
   - Dr. Rachel Kalpana Kalaimani
@@ -79,85 +106,142 @@
   anchor: TopLeft
 - name: Sourav Jha
   program: PhD
+  joined:
   photo: sourav-jha.jpg
   advisors:
   - Dr. Bharadwaj Satchidanandan
   research: Secure Control of Cyber-Physical Systems
 - name: Chunuram Dubraj Murmu
   program: PhD
+  joined:
   photo: chunuram-dubraj-murmu.jpg
   advisors:
   - Dr. Rachel Kalpana Kalaimani
   research: Distributed Optimization
 - name: Ayush Ranawat
   program: PhD
+  joined:
   photo: ayush-ranawat.jpg
   advisors:
   - Dr. Ramkrishna Pasumarthy
+  research:
 - name: Samala Rakesh Kumar
   program: PhD
+  joined:
   advisors:
   - Dr. Bharadwaj Satchidanandan
+  research:
 - name: Deepankar Nanda
   program: PhD
+  joined:
   advisors:
   - Dr. Puduru Viswanadha Reddy
+  research:
 - name: Akshara Vustela
   program: PhD
+  joined:
   advisors:
   - Dr. Puduru Viswanadha Reddy
+  research:
 - name: Vaishnavi Gupta
   program: PhD
+  joined:
   advisors:
   - Dr. Arun D. Mahindrakar
+  research:
 - name: Arghadeep Saha
   program: PhD
+  joined:
   advisors:
   - Dr. Bharadwaj Satchidanandan
+  research:
 - name: Dhanush
   program: PhD
+  joined:
   advisors:
   - Dr. K. Sridharan
+  research:
 - name: Shrestha Ghose
   program: MS
+  joined:
   photo: shrestha-ghose.jpg
+  advisors:
   research: Data Driven Control
 - name: Abhinav G Raja
   program: MS
+  joined:
   advisors:
   - Dr. Bharath Bhikkaji
+  research:
 - name: R.B.V. Krishna
   program: MS
+  joined:
   advisors:
   - Dr. Ramkrishna Pasumarthy
+  research:
 - name: Rohit Talla
   program: MTech/DD
+  joined:
+  advisors:
+  research:
 - name: Benstin Davis D
   program: MTech/DD
+  joined:
+  advisors:
+  research:
 - name: Subhojit Das
   program: MTech/DD
+  joined:
   photo: subhojit-das.jpg
+  advisors:
   research: Controller Design for Path Tracking of ASV, Nonlinear Control
 - name: Ayush Gupta
   program: MTech/DD
+  joined:
+  advisors:
+  research:
 - name: Swetha
   program: MTech/DD
+  joined:
+  advisors:
+  research:
 - name: S. Janarthan
   program: MTech/DD
+  joined:
+  advisors:
+  research:
 - name: SashiKumar Khoba
   program: MTech/DD
+  joined:
   photo: sashikumar-khoba.jpg
+  advisors:
+  research:
 - name: P Jaswanth Kumar
   program: MTech/DD
+  joined:
   photo: p-jaswanth-kumar.jpg
+  advisors:
+  research:
 - name: Jaladi Deepak
   program: MTech/DD
+  joined:
   photo: jaladi-deepak.jpg
+  advisors:
+  research:
 - name: U. Saketh
   program: MTech/DD
+  joined:
   photo: u-saketh.jpg
+  advisors:
+  research:
 - name: Govind A M
   program: MTech/DD
+  joined:
+  advisors:
+  research:
 - name: Roshni Kaushik
   program: MTech/DD
+  joined:
   photo: roshni-kaushik.jpg
+  advisors:
+  research:
