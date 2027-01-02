@@ -61,8 +61,8 @@ figcaption span{display:block;overflow:hidden;white-space:nowrap;text-overflow:e
 .dots .play{width:4rem;padding-left:0;text-align:left}
 
 /* Crisp look: near-black on white, one font, blue only for links and the current page */
-@font-face{font-family:Lato;src:url(Lato-Regular.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:Lato;src:url(Lato-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
-body{--ink:#0b0d10;--blue:#0a4a9e;--nav:#f1f4f7;--font:Lato,"Lato spare",Arial,sans-serif;font-family:var(--font);color:var(--ink)}
+
+body{--ink:#0b0d10;--blue:#0a4a9e;--nav:#f1f4f7;--font:Roboto,"Roboto spare",Arial,sans-serif;font-family:var(--font);color:var(--ink)}
 .brand strong,.brand span,nav,figcaption,.news,.news time,footer,.profile h3,.students b,blockquote,cite,.kind,.initials{color:var(--ink)}
 .brand strong{letter-spacing:-.02em}
 header{padding:26px 0 20px}
@@ -122,7 +122,7 @@ h1{font-size:1.65rem}
 @media(max-width:1000px){.brand strong{font-size:1.8rem}h1{font-size:1.5rem}}
 @media(max-width:760px){.brand strong{font-size:1.3rem}h1{font-size:1.25rem}h2,.directory h2{font-size:1.12rem}.profile h3{font-size:1.06rem}}
 
-/* Lato: letters are a little smaller, so text is set slightly larger and headings looser */
+/* Text size */
 body{font-size:1.0625rem}
 .brand strong,h1{letter-spacing:-.01em}
 
@@ -203,9 +203,35 @@ tbody tr:hover{background:var(--nav)}
 @media(max-width:600px){.events li{grid-template-columns:72px minmax(0,1fr);gap:16px}.date b{font-size:1.6rem}.lead{font-size:1.08rem}blockquote{font-size:1.3rem;padding-left:16px}main:not(:has(.home)) h1{padding:20px 0;margin-bottom:26px}}
 
 /* Keep the page still when moving between pages */
-@font-face{font-family:"Lato spare";src:local("Arial"),local("Liberation Sans");size-adjust:99.4%;ascent-override:99.3%;descent-override:21.4%;line-gap-override:0%}
+@font-face{font-family:Roboto;src:url(Roboto.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Roboto spare";src:local("Arial"),local("Liberation Sans");size-adjust:100.6%;ascent-override:92.2%;descent-override:24.3%;line-gap-override:0%}
 html{overflow-y:scroll}
-.current{font-weight:400;-webkit-text-stroke:.5px}
+/* Each menu item keeps room for its bold form, so nothing moves */
+[data-t]{display:inline-block}[data-t]:before{content:attr(data-t);display:block;height:0;overflow:hidden;visibility:hidden;font-weight:600}
 
 /* Phones: faculty text runs beside and below the photo */
 @media(max-width:650px){.faculty .profile{display:flow-root}.faculty .portrait{float:left;width:96px;margin:4px 18px 8px 0}.faculty .profile>div:not(.portrait){display:block}}
+
+/* Sharp text: pure black on white, clear steps between normal and bold */
+body{--ink:#000;--blue:#00409a;--line:#b4bdc8;color:#000;font-weight:400}
+.brand strong,h1{letter-spacing:-.012em}
+h2,h3,.cell dt,.cell h2{letter-spacing:0}
+.current{font-weight:600}
+
+/* Comfortable reading: about 80 letters to a line, more space between lines */
+body{line-height:1.65}
+main p,main li,main dd{line-height:1.65}
+article:not(.home *)>p,article:not(.home *)>ul:not([class]),article>ol,.lead,.faculty .profile>div>*,.events p,.home article>p,.home .about-extra{max-width:46rem}
+.lead,.intro{font-size:1.125rem}
+.home article>ul li{max-width:46rem}
+.news,.rows,h1,h2,h3{line-height:1.35}
+.faculty .profile>div:not(.portrait){max-width:46rem}
+
+/* People page: Faculty, Current Students and Alumni as tabs in the title strip */
+main.directory h1{padding-bottom:16px;margin-bottom:0}
+.tabs{display:flex;flex-wrap:wrap;gap:0 36px;background:var(--nav);box-shadow:0 0 0 100vmax var(--nav);clip-path:inset(0 -100vmax);margin-bottom:38px;font-size:1.1rem}
+main .tabs a{color:var(--ink);padding:10px 0;border-bottom:4px solid transparent}
+main .tabs a:hover{text-decoration:none;border-color:var(--ink)}
+main .tabs a.on{font-weight:600;color:var(--blue);border-color:var(--mark)}
+.tabs+section>h2{border:0;padding:0;margin-top:0}
+@media(max-width:600px){main.directory h1{padding:20px 0 8px;margin-bottom:0}.tabs{gap:0 24px;font-size:1rem;margin-bottom:26px}}
