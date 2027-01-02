@@ -1,6 +1,12 @@
 {{ define "main" }}
 <h1>{{ .Title }}</h1>
-<div class="lead address">{{ .Content }}</div>
+<div class="place">
+  <div class="lead address">{{ .Content }}</div>
+  {{ with .Params.map }}<div class="map">
+    <iframe src="https://www.google.com/maps?q={{ . | urlquery }}&amp;z=16&amp;output=embed" title="Map showing the department at IIT Madras" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    <p><a href="https://www.google.com/maps/search/?api=1&amp;query={{ . | urlquery }}">Open in Google Maps</a></p>
+  </div>{{ end }}
+</div>
 <h2>Faculty websites</h2>
 <ul class="rows">{{ range where hugo.Data.faculty "group" "Faculty" }}{{ $p := . }}{{ range first 1 .links }}<li><a href="{{ .url }}">{{ partial "photo.html" $p }}<span><strong>{{ $p.name }}</strong><small>{{ .label }}</small></span></a></li>{{ end }}{{ end }}</ul>
 {{ end }}
