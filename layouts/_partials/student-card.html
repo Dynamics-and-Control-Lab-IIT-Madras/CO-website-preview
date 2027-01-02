@@ -2,8 +2,9 @@
   {{ partial "photo.html" . }}
   <div>
     <h3>{{ if .website }}<a href="{{ .website }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</h3>
-    {{ with .note }}<p class="note">{{ . }}</p>{{ end }}
-    {{ with .advisors }}<p><strong>{{ if gt (len .) 1 }}Advisors{{ else }}Advisor{{ end }}:</strong> {{ delimit . ", " }}</p>{{ end }}
-    {{ with .research }}<p><strong>Research Interests:</strong> {{ . }}</p>{{ end }}
+    {{ $advisors := .advisors | default slice }}
+    <p><strong>{{ if gt (len $advisors) 1 }}Advisors{{ else }}Advisor{{ end }}:</strong> {{ delimit $advisors ", " }}</p>
+    <p><strong>Research topic:</strong> {{ .research }}</p>
+    <p><strong>Joined:</strong> {{ .joined }}</p>
   </div>
 </article>
